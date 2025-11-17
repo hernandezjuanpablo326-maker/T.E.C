@@ -1,0 +1,343 @@
+/* =========================================================
+   DISEÑO VIBRANTE — TU ESPACIO CUENTA (VERDE → AZUL)
+   Header translúcido + blur, hero grande, tarjetas y modal
+========================================================= */
+:root{
+  --verde: #4CC96F;
+  --turquesa: #11A6A9;
+  --azul: #0097C7;
+  --azul-oscuro: #05475e;
+  --blanco: #ffffff;
+  --gris-suave: #F4F7F9;
+  --text-dark: #083241;
+  --muted: rgba(8,50,65,0.6);
+  --radius: 14px;
+  --shadow-soft: 0 8px 30px rgba(2,48,64,0.10);
+  --shadow-strong: 0 28px 80px rgba(2,48,64,0.18);
+  --trans: 320ms cubic-bezier(.2,.9,.2,1);
+  font-family: "Montserrat", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial;
+}
+
+/* RESET */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background: linear-gradient(180deg,var(--verde),var(--turquesa) 48%,var(--azul));
+  color:var(--text-dark);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+}
+.container{max-width:1250px;margin:0 auto;padding:0 22px}
+
+/* =========================================================
+   HEADER TRANSLÚCIDO
+========================================================= */
+.header{
+  position:fixed;top:0;left:0;width:100%;z-index:1300;
+  background: rgba(255,255,255,0.80);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(6,30,40,0.06);
+  transition: all var(--trans);
+  padding: 14px 0;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.logo{height:62px;transition:height .28s}
+.header nav{display:flex;gap:20px}
+.header nav a{
+  color:var(--azul-oscuro);
+  text-decoration:none;
+  font-weight:700;
+  padding:8px 12px;
+  border-radius:10px;
+  transition:all .22s;
+}
+.header nav a:hover{
+  background:var(--turquesa);
+  color:#fff;
+  transform:translateY(-3px);
+}
+
+/* Shrink */
+.header.shrink{
+  padding:8px 0;
+  background:linear-gradient(90deg, rgba(5,71,96,0.96), rgba(6,92,112,0.96));
+  box-shadow:0 16px 60px rgba(2,48,64,0.22);
+}
+.header.shrink .logo{height:48px}
+.header.shrink nav a{color:#fff}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  padding:160px 20px 110px;
+  text-align:center;
+}
+.hero-content{max-width:900px;margin:0 auto;color:#fff}
+.hero h1{
+  font-size:56px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+.hero .sub{margin-top:12px;font-size:18px;opacity:0.95}
+.btn-primario{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 28px;
+  border-radius:14px;
+  background:linear-gradient(90deg,var(--azul),var(--turquesa));
+  color:#fff;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 12px 40px rgba(2,48,64,0.18);
+  transition:transform .22s;
+}
+.btn-primario:hover{transform:translateY(-4px)}
+
+/* =========================================================
+   VIDEO SECTION
+========================================================= */
+.video-section{
+  padding:56px 20px;
+  background:var(--gris-suave);
+}
+.video-section h2{
+  font-size:28px;
+  text-align:center;
+  margin-bottom:10px;
+  color:var(--text-dark);
+}
+.video-section .lead{
+  max-width:800px;
+  margin:8px auto 22px;
+  text-align:center;
+  color:rgba(8,50,65,0.75);
+}
+
+.video-box{
+  max-width:980px;
+  margin:18px auto;
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#00c18a,#00b9ff);
+  box-shadow:var(--shadow-strong);
+  height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.video-box video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* =========================================================
+   ACCIONES (6 CARDS)
+========================================================= */
+.acciones{padding:56px 20px}
+.acciones h2{color:#fff;text-align:center;font-size:30px;margin-bottom:14px}
+.acciones-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+  max-width:1200px;
+  margin:18px auto;
+}
+.accion-card{
+  background:var(--blanco);
+  padding:22px;
+  border-radius:14px;
+  box-shadow:var(--shadow-soft);
+  transition:transform .28s,box-shadow .28s;
+  cursor:pointer;
+  min-height:220px;
+}
+.accion-card:hover{
+  transform:translateY(-10px);
+  box-shadow:var(--shadow-strong);
+  border-left:6px solid var(--turquesa);
+}
+.icono{width:72px;margin-bottom:12px}
+
+/* =========================================================
+   FORMULARIO FUTURISTA
+========================================================= */
+.contacto{
+  padding:60px 20px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.contacto h2{
+  text-align:center;
+  margin-bottom:18px;
+  color:#fff;
+  font-size:28px;
+}
+
+.form-futurista{
+  max-width:900px;
+  margin:0 auto;
+  background:#fff;
+  padding:26px;
+  border-radius:14px;
+  box-shadow:var(--shadow-soft);
+  display:grid;
+  gap:16px;
+}
+
+.input-group{
+  position:relative;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #e2eef2;
+  background:#fbfeff;
+  font-size:15px;
+  transition:.18s;
+}
+
+.input-group textarea{min-height:120px;resize:vertical;}
+
+.input-group label{
+  position:absolute;
+  left:14px;
+  top:12px;
+  pointer-events:none;
+  color:var(--muted);
+  transition:.18s;
+}
+
+/* Floated label */
+.input-group input:focus + label,
+.input-group select:focus + label,
+.input-group textarea:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:not(:placeholder-shown) + label{
+  top:-10px;
+  background:#fff;
+  padding:0 6px;
+  color:var(--azul);
+  font-size:13px;
+}
+
+/* Button circle */
+.btn-circle{
+  position:absolute;
+  right:8px;
+  top:8px;
+  border:none;
+  background:linear-gradient(90deg,var(--verde),var(--azul));
+  color:#fff;
+  padding:10px;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(2,48,64,0.18);
+}
+
+#previewFoto img{
+  width:100%;
+  border-radius:10px;
+  margin-top:8px;
+}
+
+/* Enviar */
+.form-actions{
+  display:flex;
+  justify-content:flex-end;
+}
+.btn-futurista{
+  background:linear-gradient(90deg,var(--azul),var(--turquesa));
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  border:none;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 12px 40px rgba(2,48,64,0.18);
+}
+.btn-futurista.sending{opacity:0.9;transform:scale(.99)}
+
+/* =========================================================
+   MODAL VIDEO
+========================================================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal.show {
+  display: flex !important;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #000;
+  padding: 0;
+  border-radius: 10px;
+  max-width: 880px;
+  width: 94%;
+  overflow: hidden;
+  position: relative;
+}
+
+.cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+
+#videoModal {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   ANIMACIONES
+========================================================= */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-content,.video-section,.acciones,.contacto,footer{animation:fadeUp .7s ease}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(max-width:900px){
+  .hero h1{font-size:40px}
+  .video-box{height:300px}
+}
+@media(max-width:480px){
+  .hero{padding:110px 12px 80px}
+  .hero h1{font-size:30px}
+  .acciones-grid{grid-template-columns:1fr}
+  .logo{height:46px}
+}

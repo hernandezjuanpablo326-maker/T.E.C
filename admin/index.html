@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrativo - TEC (Simple)</title>
+
+  <!-- Estilos simples institucionales -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    /* LOGIN */
+    #login {
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: white;
+      padding: 25px;
+      width: 320px;
+      border: 1px solid #ccc;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #bbb;
+    }
+
+    button {
+      padding: 8px 14px;
+      cursor: pointer;
+      background: #0a4da3;
+      color: white;
+      border: none;
+    }
+
+    button.btn-ghost {
+      background: #444;
+    }
+
+    button.danger {
+      background: #b50000;
+    }
+
+    /* LAYOUT PRINCIPAL */
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    aside {
+      width: 180px;
+      background: #e7e7e7;
+      padding: 10px;
+      border-right: 1px solid #ccc;
+    }
+
+    .menu button {
+      width: 100%;
+      margin-bottom: 8px;
+      background: #d0d0d0;
+      color: black;
+    }
+
+    .menu button.active {
+      background: #0a4da3;
+      color: white;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #fff;
+    }
+
+    h3, h4 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.visible {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table td, table th {
+      border: 1px solid #ccc;
+      padding: 6px;
+      font-size: 14px;
+    }
+
+    .list .card, .card {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+
+    .chips span {
+      padding: 4px 8px;
+      background: #ddd;
+      display: inline-block;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      padding: 20px;
+      width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #aaa;
+    }
+
+    /* Correciones solicitadas */
+    .texto-pequeno {
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .label-filtro {
+      font-weight: bold;
+      margin-right: 6px;
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <div class="login-card">
+      <h2>Acceso Administrativo</h2>
+      <form id="loginForm">
+        <label>Usuario (correo)
+          <input type="email" id="loginUser" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="loginPass" required>
+        </label>
+        <button type="submit">Ingresar</button>
+      </form>
+
+      <p class="texto-pequeno">
+        Usuario: <b>admin@tec.gov</b> <br>
+        Contraseña: <b>Tec2025!</b>
+      </p>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="app" class="app" hidden>
+
+    <aside>
+      <h3>MENU</h3>
+      <div class="menu">
+        <button class="active" data-nav="recepcion">Recepción</button>
+        <button data-nav="tratamiento">Tratamiento</button>
+        <button data-nav="mesa">Mesa</button>
+        <button data-nav="reportes">Reportes</button>
+        <button data-nav="config">Configuración</button>
+      </div>
+      <button id="btnLogout" class="btn-ghost">Cerrar sesión</button>
+    </aside>
+
+    <main>
+      <h2 id="sectionTitle">Recepción</h2>
+
+      <!-- RECEPCIÓN -->
+      <section id="sec-recepcion" class="section visible">
+
+        <button id="btnNuevoReporte">Nuevo reporte</button>
+
+        <label for="filtroEstado" class="label-filtro">Estado:</label>
+        <select id="filtroEstado" name="filtroEstado">
+          <option value="">Todos</option>
+          <option value="en_revision">En revisión</option>
+          <option value="verificado">Verificado</option>
+          <option value="enviado">Enviado</option>
+        </select>
+
+        <table id="tablaReportes">
+          <thead>
+            <tr>
+              <th>ID</th><th>Fecha</th><th>Tipo</th><th>Descripción</th>
+              <th>Ubicación</th><th>Estado</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- TRATAMIENTO -->
+      <section id="sec-tratamiento" class="section">
+        <h3>Tratamiento de Reporte</h3>
+        <p id="caseHeader">Sin selección</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <label>Clasificación
+              <select id="t_clasificacion">
+                <option value="ocupacion_indebida">Ocupación indebida</option>
+                <option value="ruido">Ruido</option>
+                <option value="mobiliario">Mobiliario</option>
+                <option value="otro">Otro</option>
+              </select>
+            </label>
+
+            <label>Prioridad
+              <select id="t_prioridad">
+                <option value="media">Media</option>
+                <option value="alta">Alta</option>
+                <option value="baja">Baja</option>
+              </select>
+            </label>
+
+            <label>Análisis
+              <textarea id="t_analisis" rows="5"></textarea>
+            </label>
+          </div>
+
+          <div class="card">
+            <label>Instituciones:</label><br>
+            <label><input type="checkbox" class="t_inst" value="alcaldia"> Alcaldía</label><br>
+            <label><input type="checkbox" class="t_inst" value="policia"> Policía</label><br>
+            <label><input type="checkbox" class="t_inst" value="otra"> Otra</label><br>
+
+            <label>Radicado
+              <input id="t_radicado" type="text">
+            </label>
+
+            <label>Estado
+              <select id="t_estado">
+                <option value="en_revision">En revisión</option>
+                <option value="verificado">Verificado</option>
+                <option value="enviado">Enviado</option>
+              </select>
+            </label>
+
+            <button id="btnGuardarTratamiento">Guardar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <label>Observaciones
+            <textarea id="t_observaciones" rows="4"></textarea>
+          </label>
+          <button id="btnGuardarObs" class="btn-ghost">Guardar observación</button>
+        </div>
+      </section>
+
+      <!-- MESA -->
+      <section id="sec-mesa" class="section">
+        <h3>Mesa Interinstitucional</h3>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Entidades</h4>
+            <div id="m_entidades" class="chips"></div>
+            <input id="m_nuevaEntidad" type="text">
+            <button id="btnAddEntidad">Agregar</button>
+          </div>
+
+          <div class="card">
+            <h4>Reuniones</h4>
+            <label>Tema <input id="m_tema"></label>
+            <label>Fecha <input id="m_fecha" type="datetime-local"></label>
+            <label>Invitados <input id="m_invitados"></label>
+            <button id="btnProgramarReunion">Programar</button>
+            <div id="m_reuniones" class="list"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Actas y Compromisos</h4>
+            <input type="file" id="m_archivos" multiple>
+            <div id="m_archivosLista" class="list"></div>
+
+            <label>Compromiso <input id="m_comp_desc"></label>
+            <label>Responsable <input id="m_comp_resp"></label>
+            <label>Fecha límite <input id="m_comp_fecha" type="date"></label>
+            <button id="btnAddCompromiso">Agregar Compromiso</button>
+
+            <div id="m_compromisos" class="list"></div>
+          </div>
+
+          <div class="card">
+            <h4>Estadísticas</h4>
+            <canvas id="m_stats" height="120"></canvas>
+            <div id="m_resumen"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTES -->
+      <section id="sec-reportes" class="section">
+        <h3>Exportación</h3>
+        <button id="btnExportJSON" class="btn-ghost">Exportar JSON</button>
+        <button id="btnClearAll" class="danger btn-ghost">Borrar todo</button>
+      </section>
+
+     <!-- CONFIG -->
+<section id="sec-config" class="section">
+  <h3>Configuración del sistema</h3>
+
+  <label><input type="checkbox" id="cfg_miniaturas"> Activar miniaturas</label><br>
+  <label><input type="checkbox" id="cfg_contador"> Activar contador automático</label><br>
+  <label><input type="checkbox" id="cfg_geo"> Activar geolocalización</label><br>
+  <label><input type="checkbox" id="cfg_notif"> Activar notificaciones</label><br>
+
+  <br>
+  <button id="btnGuardarConfig">Guardar configuración</button>
+
+  <!-- =====================================
+        SECCIÓN: GESTIÓN DE USUARIOS
+  ====================================== -->
+  <div class="config-card">
+    <h3>Gestión de usuarios</h3>
+
+    <!-- Registrar nuevos usuarios -->
+    <h4>Registrar nuevo usuario</h4>
+    <form id="formNuevoUsuario" class="form-config">
+      <label for="nuevoNombre">Nombre completo:</label>
+      <input type="text" id="nuevoNombre" placeholder="Ej: Juan Pérez" required>
+
+      <label for="nuevoUsuario">Usuario (login):</label>
+      <input type="text" id="nuevoUsuario" placeholder="Ej: jperez" required>
+
+      <label for="nuevoPass">Contraseña:</label>
+      <input type="password" id="nuevoPass" placeholder="••••••••" required>
+
+      <label for="nuevoRol">Rol:</label>
+      <select id="nuevoRol" title="Seleccione rol del usuario">
+        <option value="admin">Administrador</option>
+        <option value="funcionario">Funcionario</option>
+        <option value="supervisor">Supervisor</option>
+      </select>
+
+      <button class="btn-guardar-config" type="submit">Registrar usuario</button>
+    </form>
+
+    <hr>
+
+    <!-- Lista de usuarios existentes -->
+    <h4>Usuarios registrados</h4>
+    <table class="tabla-config">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="listaUsuarios"></tbody>
+    </table>
+  </div>
+
+</section>
+
+
+    </main>
+  </div>
+
+  <!-- MODAL DETALLE -->
+  <div class="modal" id="modalDetalle">
+    <div class="modal-card">
+      <h3>Detalle del reporte</h3>
+
+      <label>ID <input id="d_id" readonly></label>
+      <label>Fecha <input id="d_fecha" readonly></label>
+
+      <label>Tipo
+        <select id="d_tipo">
+          <option value="ocupacion_indebida">Ocupación indebida</option>
+          <option value="ruido">Ruido</option>
+          <option value="mobiliario">Mobiliario</option>
+          <option value="otro">Otro</option>
+        </select>
+      </label>
+
+      <label>Ubicación <input id="d_ubicacion"></label>
+
+      <label>Estado
+        <select id="d_estado">
+          <option value="en_revision">En revisión</option>
+          <option value="verificado">Verificado</option>
+          <option value="enviado">Enviado</option>
+        </select>
+      </label>
+
+      <label>Descripción <textarea id="d_descripcion" rows="4"></textarea></label>
+
+      <label>Adjuntos (URLs) <input id="d_adjuntos"></label>
+
+      <h4>Responsable</h4>
+      <label>Nombre <input id="d_resp_nombre"></label>
+      <label>Dependencia <input id="d_resp_dep"></label>
+
+      <button id="btnGuardarDetalle">Guardar</button>
+      <button id="btnCerrarDetalle" class="btn-ghost">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+
+</body>
+</html>
+<!-- === Gestión de Usuarios (Diseño mejorado) === -->
+<section id="config-usuarios" class="config-card">
+  <h2>Gestión de Usuarios</h2>
+
+  <div class="user-form">
+    <h3>Registrar nuevo usuario</h3>
+
+    <label>Nombre completo</label>
+    <input id="nuevoNombre" type="text" placeholder="Ej: Carlos Gómez">
+
+    <label>Usuario</label>
+    <input id="nuevoUsuario" type="text" placeholder="Ej: cgomez">
+
+    <label>Contraseña</label>
+    <input id="nuevoPassword" type="password" placeholder="********">
+
+    <label>Rol</label>
+    <select id="nuevoRol">
+      <option value="admin">Administrador</option>
+      <option value="operador">Operador</option>
+      <option value="supervisor">Supervisor</option>
+    </select>
+
+    <button id="btnRegistrarUsuario" class="btn-primary">
+      Registrar usuario
+    </button>
+  </div>
+
+  <div class="user-list">
+    <h3>Usuarios registrados</h3>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaUsuarios"></tbody>
+    </table>
+  </div>
+</section>

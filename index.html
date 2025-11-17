@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TU ESPACIO CUENTA — HAZ TUS REPORTES SIN MIEDO</title>
+
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="header-inner container">
+      <img src="assets/images/logo-color.png" class="logo" alt="Logo TU ESPACIO CUENTA" />
+      <nav role="navigation" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#video">Instructivo</a>
+        <a href="#acciones">Acciones</a>
+        <a href="#contacto">Reporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-content container">
+        <h1 id="hero-title">TU ESPACIO CUENTA</h1>
+        <p class="sub">Participa, reporta y mejora tu comunidad.</p>
+        <a href="#contacto" class="btn-primario">Realizar Reporte</a>
+      </div>
+    </section>
+
+    <!-- VIDEO INSTRUCTIVO -->
+    <section id="video" class="video-section" aria-labelledby="video-title">
+      <div class="container">
+        <h2 id="video-title">🎥 ¿Cómo funciona la plataforma?</h2>
+        <p class="lead">Observa este video instructivo donde aprenderás a realizar un reporte paso a paso.</p>
+
+        <div class="video-box">
+          <video controls id="mainVideo" preload="metadata">
+            <source src="assets/videos/instructivo.mp4" type="video/mp4" />
+            Tu navegador no soporta la etiqueta video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCIONES -->
+    <section id="acciones" class="acciones" aria-labelledby="acciones-title">
+      <div class="container">
+        <h2 id="acciones-title">¿Cómo puedes participar?</h2>
+
+        <div class="acciones-grid">
+          <div class="accion-card" data-video="1" tabindex="0">
+            <img src="assets/pasos/paso1.png" class="icono" alt="Paso 1">
+            <h3>Contribuye al bien común</h3>
+            <p>Tu reporte mejora la convivencia y recupera el espacio público.</p>
+          </div>
+
+          <div class="accion-card" data-video="2" tabindex="0">
+            <img src="assets/pasos/paso2.jpg" class="icono" alt="Paso 2">
+            <h3>Reporte seguro y confidencial</h3>
+            <p>Tu identidad está protegida. Comparte tu ubicación en tiempo real.</p>
+          </div>
+
+          <div class="accion-card" data-video="3" tabindex="0">
+            <img src="assets/pasos/paso3.png" class="icono" alt="Paso 3">
+            <h3>Participa en la transformación</h3>
+            <p>Adjunta evidencia fotográfica para tu reporte.</p>
+          </div>
+
+          <div class="accion-card" data-video="4" tabindex="0">
+            <img src="assets/pasos/paso4.jpg" class="icono" alt="Paso 4">
+            <h3>Actúa con respaldo institucional</h3>
+            <p>Tu reporte será atendido por las autoridades locales de manera transparente.</p>
+          </div>
+
+          <div class="accion-card" data-video="5" tabindex="0">
+            <img src="assets/pasos/paso5.jpg" class="icono" alt="Paso 5">
+            <h3>Construye conciencia ciudadana</h3>
+            <p>Inspira a otros vecinos a cuidar su entorno y reportar irregularidades.</p>
+          </div>
+
+          <div class="accion-card" data-video="6" tabindex="0">
+            <img src="assets/pasos/paso6.jpg" class="icono" alt="Paso 6">
+            <h3>Recupera tu espacio público</h3>
+            <p>Con tu reporte ayudamos a liberar vías y zonas comunes invadidas por talleres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+<section id="contacto" class="contacto">
+  <h2>Interponer un Reporte</h2>
+
+  <form id="formReporte" class="form-futurista">
+
+    <div class="input-group">
+      <select id="tipo" name="tipo" required class="styled-select">
+        <option value="">-- Selecciona una opción --</option>
+        <option>Ocupación indebida del espacio público</option>
+        <option>Ruido o contaminación</option>
+        <option>Venta ambulante no autorizada</option>
+        <option>Obstrucción de vía o andén</option>
+        <option>Otra situación</option>
+      </select>
+      <label for="tipo">Tipo de reporte</label>
+    </div>
+
+    <div class="input-group" style="position:relative;">
+      <input type="text" id="ubicacion" name="ubicacion" placeholder=" " readonly />
+      <label for="ubicacion">Ubicación del hecho</label>
+      <button type="button" id="btnUbicar" class="btn-circle">📍</button>
+    </div>
+
+    <div class="input-group">
+      <input id="foto" name="foto" type="file" accept="image/*">
+      <label for="foto">Adjuntar foto (opcional)</label>
+      <div id="previewFoto"></div>
+    </div>
+
+    <div class="input-group">
+      <textarea id="descripcion" name="descripcion" placeholder=" " required></textarea>
+      <label for="descripcion">Descripción del hecho</label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-futurista">Enviar Reporte</button>
+    </div>
+
+  </form>
+</section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2025 TU ESPACIO CUENTA (TEC) — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL VIDEO -->
+  <div id="modalVideo" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="cerrar">✖</button>
+      <video id="videoModal" controls></video>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

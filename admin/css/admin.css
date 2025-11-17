@@ -1,0 +1,337 @@
+/* ============================================
+   PANEL TEC — ADMIN.CSS COMPLETO Y COMPATIBLE
+============================================ */
+/* --------------------------------------------
+   NUEVA PALETA DE COLORES BASADA EN TU IMAGEN
+--------------------------------------------- */
+:root{
+  --bg: #004B6F;              /* Fondo general azul oscuro */
+  --surface: #0077A7;         /* Paneles */
+  --surface-2: #00648C;       /* Paneles secundarios */
+  --text: #F7F9FA;            /* Texto */
+  --muted: #D1E4EA;           /* Texto suave */
+
+  --primary: #00AFC8;         /* Turquesa medio */
+  --primary-2: #00C4D9;       /* Turquesa claro */
+  
+  --accent: #009FC7;          /* Azul turquesa del header */
+  
+  --danger: #EF4444;          /* Conservado */
+  --ok: #6CC24A;              /* Verde institucional */
+  --warn: #F59E0B;            /* Conservado */
+
+  --radius: 12px;
+  --shadow: 0 20px 50px rgba(0,35,60,.35);
+  --shadow-sm: 0 10px 25px rgba(0,35,60,.25);
+}
+
+/* -------- RESET -------- */
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin:0;
+  font-family:"Montserrat", ui-sans-serif, system-ui;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ============================================
+   LOGIN
+============================================ */
+#login{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background: radial-gradient(1000px at 20% 20%, #0f1c3a, transparent),
+              radial-gradient(800px at 70% 10%, #0a334a, transparent);
+  z-index:9999;
+}
+.login-card{
+  width:min(420px,94vw);
+  background:rgba(17,24,39,.85);
+  padding:28px;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:var(--shadow);
+}
+.login-card h2{
+  margin:0 0 12px;
+}
+.login-card input{
+  background:#0b1325;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:8px;
+  padding:12px;
+  color:var(--text);
+  width:100%;
+}
+.login-card button{
+  background:linear-gradient(125deg,var(--primary), #22D3EE);
+  color:#002025;
+  border:none;
+  border-radius:10px;
+  padding:12px 14px;
+  cursor:pointer;
+  width:100%;
+  font-weight:700;
+  margin-top:6px;
+}
+.texto-pequeno{
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ============================================
+   APP LAYOUT
+============================================ */
+.app{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+}
+
+/* Sidebar */
+aside{
+  background:rgba(17,24,39,.9);
+  padding:18px;
+  border-right:1px solid rgba(255,255,255,.06);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+aside h3{
+  margin:0 0 4px;
+}
+.menu{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.menu button{
+  background:#0b1325;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.06);
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  text-align:left;
+}
+.menu button.active{
+  background:linear-gradient(135deg,#0F4C81,#0b2a4a);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;
+  padding:10px 12px;
+  color:var(--text);
+}
+.btn-ghost.danger{
+  border-color:rgba(239,68,68,.4);
+  color:#fff;
+}
+
+/* Main */
+main{
+  padding:20px;
+  background:var(--surface);
+  overflow-y:auto;
+}
+
+/* ============================================
+   SECCIONES
+============================================ */
+.section{
+  display:none;
+}
+.section.visible{
+  display:block;
+}
+
+h2,h3,h4{
+  margin-top:0;
+}
+
+/* ============================================
+   TABLAS
+============================================ */
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(17,24,39,.72);
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin-top:14px;
+  box-shadow:var(--shadow-sm);
+}
+table th{
+  background:rgba(255,255,255,.05);
+  padding:12px;
+  font-size:13px;
+  color:var(--muted);
+}
+table td{
+  padding:12px;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+/* ============================================
+   CARDS, GRIDS, CHIPS
+============================================ */
+.card{
+  background:rgba(17,24,39,.72);
+  padding:14px;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:var(--shadow-sm);
+}
+.card label{
+  display:grid;
+  gap:6px;
+  margin-bottom:10px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:10px;
+}
+.grid-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+}
+
+.chips span{
+  background:#0b1325;
+  border:1px solid rgba(255,255,255,.08);
+  padding:6px 10px;
+  border-radius:999px;
+  color:var(--text);
+  display:inline-block;
+}
+
+/* ============================================
+   FORM ELEMENTS
+============================================ */
+input, select, textarea{
+  background:#0b1325;
+  border:1px solid rgba(255,255,255,.06);
+  color:var(--text);
+  border-radius:8px;
+  padding:10px;
+  width:100%;
+}
+
+.label-filtro{
+  display:inline-block;
+  font-weight:600;
+  margin-top:10px;
+  margin-right:8px;
+}
+
+/* Botones */
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  border-radius:8px;
+  padding:10px 14px;
+  cursor:pointer;
+}
+button:hover{
+  filter:brightness(1.1);
+}
+
+/* ============================================
+   MODAL DETALLE
+============================================ */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9998;
+}
+.modal.show{
+  display:flex;
+}
+.modal-card{
+  width:min(720px,90vw);
+  padding:20px;
+  background:rgba(17,24,39,.92);
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:var(--shadow);
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+/* ============================================
+   LISTAS
+============================================ */
+.list{
+  margin-top:10px;
+  display:grid;
+  gap:10px;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+@media(max-width:900px){
+  .app{
+    grid-template-columns:1fr;
+  }
+  aside{
+    position:sticky;
+    top:0;
+    z-index:20;
+  }
+  .grid-2{
+    grid-template-columns:1fr;
+  }
+  .grid-3{
+    grid-template-columns:1fr;
+  }
+}
+/* ======= PARCHE BOTONES (forzar clics) ======= */
+button, .btn-ghost, .btn {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-block !important;
+}
+
+/* Asegura que los botones dentro de celdas no queden "tapados" */
+#tablaReportes,
+#tablaReportes td,
+#tablaReportes th {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto !important;
+}
+
+/* Si existiera overlay accidental */
+.modal, .login-screen, .login-card { pointer-events: auto; }
+
+/* Estilo visual para btn-ghost (opcional, para que se vea) */
+.btn-ghost {
+  background: #2f2f2f !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+}
